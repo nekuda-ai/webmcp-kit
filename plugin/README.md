@@ -101,7 +101,7 @@ expose `document.modelContext` tools, install this plugin (see [Install](#instal
 - **Claude Code:** `/plugin marketplace add nekuda-ai/webmcp-kit`, then
   `/plugin install webmcp-kit@nekuda`.
 - **Codex:** `codex plugin marketplace add nekuda-ai/webmcp-kit`, then
-  `codex plugin add webmcp-kit`.
+  `codex plugin add webmcp-kit@nekuda`.
 
 ## Sign-in and the MCP server
 

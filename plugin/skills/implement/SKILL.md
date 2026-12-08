@@ -60,7 +60,7 @@ Settle it from the invocation, before step 1:
   The Explorer runs from the installed WebMCP Kit plugin. When this skill came from the AgentLane
   MCP (no `interactive/` folder beside this file), tell the developer the Explorer needs the
   plugin (`/plugin marketplace add nekuda-ai/webmcp-kit`, then `/plugin install webmcp-kit@nekuda`;
-  Codex: `codex plugin marketplace add nekuda-ai/webmcp-kit`, then `codex plugin add webmcp-kit`),
+  Codex: `codex plugin marketplace add nekuda-ai/webmcp-kit`, then `codex plugin add webmcp-kit@nekuda`),
   and review in chat.
 - **Non-interactive:** `--non-interactive`, or a request that says in plain words to go ahead
   without review ("just go ahead"). Only the flag or the request's own words make a run
