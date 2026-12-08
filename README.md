@@ -19,7 +19,7 @@ Works with **Claude Code**, **Codex**, and **Cursor**.
 
 ```sh
 codex plugin marketplace add nekuda-ai/webmcp-kit
-codex plugin add webmcp-kit
+codex plugin add webmcp-kit@nekuda
 ```
 
 Or run `/plugins` inside Codex and install it from the browser there.

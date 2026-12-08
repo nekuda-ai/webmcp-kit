@@ -46,7 +46,7 @@
     "claude-code": ["/plugin marketplace add nekuda-ai/webmcp-kit", "/plugin install webmcp-kit@nekuda"],
     "codex": [
       "codex plugin marketplace add nekuda-ai/webmcp-kit",
-      "codex plugin add webmcp-kit",
+      "codex plugin add webmcp-kit@nekuda",
       "codex features enable mcp_2026_07_28",
       "codex mcp login agentlane"
     ]
