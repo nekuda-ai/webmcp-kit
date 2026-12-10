@@ -3,7 +3,7 @@
 Use `nkd` to read or change the developer's AgentLane account from the terminal: who is logged
 in, their Projects, tools, scans and agent activity. Each command is one AgentLane API operation.
 Connect and publish run through the AgentLane MCP server's tools (`connect.md`), and the
-browser driver through this kit's `webmcp browser` entry (`verify.md`); `nkd` replaces neither.
+browser checks through the `chrome-devtools` command (`verify.md`); `nkd` replaces neither.
 
 ## Install
 

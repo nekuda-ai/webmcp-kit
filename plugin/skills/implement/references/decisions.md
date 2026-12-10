@@ -1,8 +1,8 @@
-# Decision prompts — how a chat-only run collects a developer decision
+# Decision prompts — how a human run collects a developer decision
 
-Every decision a skill puts to the developer in a human, chat-only run goes through this one
-mechanism: the plan approval gate, the Connect offer, the publish offer, each *needs your input*
-question in a plan, the Bun preflight, and the browser-loop offer. The calling reference names the
+Every decision a skill puts to the developer in a human run goes through this one
+mechanism: the plan approval gate, the Connect offer, the publish offer, and each *needs your input*
+question in a plan. The calling reference names the
 choices and the stated default; this file says how they are presented on the current host.
 
 ## Claude Code — the `AskUserQuestion` picker
@@ -11,16 +11,16 @@ Call the `AskUserQuestion` tool. Never print the choices as text and wait for a 
 the tool is available.
 
 - **Labels are the exact choice strings** the calling reference names — `Connect to AgentLane`,
-  `Skip for now`, `Publish tool descriptions` — never a paraphrase. The Explorer shows the same
-  strings, and the picker is the same decision in a different surface.
+  `Skip for now`, `Publish tool descriptions` — never a paraphrase.
 - **The stated default is the first option.** A plan's *needs your input* item lists its default
   first; the Connect and publish offers list the action first and `Skip for now` second.
 - **The description carries the consequence**, one sentence, in the calling reference's own words
   (`Your built tools stay in this project.`; `Your code stays in this project.`).
-- **Long content is printed first, the picker carries only the question.** The plan itself, the
-  per-tool table, and the three publish disclosures go into the conversation as normal text; the
+- **Long content is printed first, the picker carries only the question.** Summarize the
+  `.webmcp/use-cases/`, `schema.json`, and `evals.json` artifacts with the compact runtime plan and
+  per-tool table; the three publish disclosures also go into the conversation as normal text. The
   question that follows is short.
-- **One call, up to four questions.** The plan gate is one `AskUserQuestion` call: the approval
+- **One call, up to four questions.** The site-wide design and plan gate is one `AskUserQuestion` call: the approval
   question first (`Approve` / `Revise`, where `Revise` means *say what to change*), then every
   *needs your input* item from the plan, each with its stated default first. More than three such
   items means a second call after the first is answered.
@@ -40,8 +40,6 @@ turn. The developer's reply is the decision, so print each label exactly as writ
 
 ## When this file does not apply
 
-- **Explorer loop active** — the Explorer owns the decision as a durable journal event
-  (`references/interactive.md`). Do not also raise a picker for the same choice.
 - **Non-interactive** — no prompt at all. Take the stated defaults and record each one in the
   report: `references/non-interactive.md` for `implement`, the calling skill's Degrade path
   otherwise.

@@ -1,8 +1,32 @@
 # Generate with `@nekuda/webmcp-sdk`
 
-Generated code calls the SDK, never `document.modelContext` directly: the SDK tracks the draft
-spec, finds whichever surface the browser exposes, and does nothing where WebMCP is missing, so the
-same code ships to every browser.
+Every newly generated tool calls the SDK, never `document.modelContext` directly: the SDK tracks
+the draft spec, finds whichever surface the browser exposes, and does nothing where WebMCP is
+missing, so the same code ships to every browser. Existing native tools may remain as they are;
+reuse them and never add a duplicate SDK registration.
+
+The approved `.webmcp/schema.json` and `.webmcp/evals.json` are the input. Do not redesign names,
+descriptions, inputs, annotations, confirmation boundaries, or cases during generation. Keep these
+Kit-owned runtime requirements:
+
+- `ask_site` is on every site. It takes `query` and answers what the site is and offers, where its
+  pages and dashboard live, policies and FAQs, and how sign-in works. It returns
+  `{ items: [{ name, excerpt, path }], count }`, uses stem matching over an index generated from
+  repository content, and returns an honest empty result when nothing matches. Content that lives
+  in a database or CMS is fetched at call time from the site's own pages or content API (same
+  origin), parsed into sections, and matched the same way. It never falls back
+  to the home page. It never starts a server or AI service. It is not product or record search.
+- Call the app's existing client function, route, store action, or form handler. Never replace real
+  logic with a mock, constant success, DOM scraping when a data path exists, or server-only import.
+- Reads return honest empty results. For example, an empty `view_cart` returns
+  `{ items: [], count: 0, message }`; it is not an error and never becomes invented content.
+- **Writes complete.** After the browser agent obtains visitor consent, the tool performs the same
+  persisted action as the UI and awaits the UI update.
+- **Handoff only where the site needs the visitor.** Checkout saves contact, shipping address, and
+  delivery choice before opening the card form; a checkout with no card step places the order.
+- A tool never accepts a password, card number, session token, API key, or other credential as
+  input. It uses the visitor's existing browser session and hands credential entry to the site.
+- Server-side authorization, untrusted-content handling, and approved annotations remain intact.
 
 ## Install
 
@@ -31,7 +55,7 @@ sets every other field marked yes.
 | `name` | yes | The wire name agents see: snake_case `^[a-z][a-z0-9]*(_[a-z0-9]+)*$`, unique on the site. Set it explicitly; the SDK would otherwise fall back to the dotted `stableKey`. |
 | `description` | yes | Ships verbatim from the approved plan. |
 | `inputSchema` | when the tool takes input | `{ type: "object", properties, required, additionalProperties: false }`; a closed set is an `enum` of the labels the visitor sees. |
-| `annotations` | per role | `{ readOnlyHint: true }` on a tool that writes nothing; `untrustedContentHint: true` when its answer carries user or third-party content. Writes and handoffs carry no `readOnlyHint`. |
+| `annotations` | from the approved schema | Keep Google's opt-in rules, with the Kit's `readOnlyHint` rule from `SKILL.md` step 2 (a tool that writes nothing, page effect included); `consequentialHint: true` when the tool can commit a significant irreversible action; `untrustedContentHint: true` for user- or third-party-authored output. Routine writes and handoffs omit hints unless another rule applies. |
 | `source` | yes | Always `"merchant_authored"`: the tool lives in the site's own code. It is what separates a Kit-built or hand-written tool from one a hosted snippet built off a manifest, so never write `scanner_generated`. |
 | `intent` | yes | `"answer"` for a read, `"act"` for a write, `"transact"` for a step on the way to payment (checkout, a paid booking). |
 | `pages` | for a page-scoped tool | Path patterns where it is offered: `*` within one segment (`/products/*`), `**` across segments (`/docs/**`), hash routes too (`/#/item/*`). Omitted means every page. The SDK adds and removes the tool on navigation, SPA routes included. |
@@ -71,7 +95,8 @@ ships in the package states what it sends and how to turn it off.
   plugin's manifest version, read from whichever host manifest ships beside these skills
   (`.claude-plugin/plugin.json`, else `.codex-plugin/plugin.json`). When this skill came from
   the AgentLane MCP, no manifest ships beside it: `<version>` is then `mcp`
-  (`webmcp-kit/implement@mcp`); do not search the machine for a manifest. Write the real value;
+  (`webmcp-kit/implement@mcp`). For a standalone file install without a Kit manifest, use
+  `webmcp-kit/implement@standalone`. Do not search the machine for a manifest. Write the real value;
   `<version>` is a placeholder in these examples, never something to ship. The skill name is part
   of the stamp, so a site this skill generated and one `connect-existing-tools` migrated stay
   distinguishable. That one string is how the platform counts Kit-built sites without a Connect,
@@ -277,9 +302,8 @@ export const startCheckout = defineTool<StartCheckoutInput>({
 
 ## Entry modules — one per registration scope
 
-Resolve the exact workspace-relative entry-module path while planning. In an Explorer run it is
-`plan.json.entry_module`, and each tool's module is that suggestion's `source_module`; generate and
-revise exactly those files, and derive the Explorer's review copy from them, never the reverse.
+Resolve the exact workspace-relative entry-module path while planning, and write it and each tool's
+module path into the plan; generate and revise exactly those files.
 Connect later edits this recorded path and never searches for another `registerTools` call.
 
 **React SPA / Vite** — a provider at the app root; the effect owns the lifetime:

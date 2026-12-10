@@ -1,42 +1,43 @@
 # Plan template
 
-Present this in the selected review surface **before any file of the developer's is touched**. It
-is not committed to the repo; it becomes the PR body after approval. The approval gate is hard:
-edits → revise → re-present → proceed only on explicit approval, collected per
-`references/decisions.md`. Each tool's `Description` line ships **verbatim** into the code, because
-the description is the product.
+This is the Kit-owned runtime map for the approved Google design. Do not copy tool descriptions,
+schemas, role-play, or cases into a second source of truth. Before approval, write the plan only as
+`.webmcp/` review state. Present this compact form in chat with the tool definitions and cases, then collect approval using `references/decisions.md`.
 
-```
-# WebMCP plan — <site>
-<one line: what the site is> · Kind: <main kind>(+<others>) · Stack: <framework / rendering>
-User-agent journeys: <one line each: visitor (anonymous | role) · goal · where it starts>
+```md
+# WebMCP implementation plan — <site>
 
-## Tools
-### <n>. <tool_name> — <the user-agent journey it serves, one line>
-- Role: <ask_site | search | list_filter | detail | content_read | availability | add_to_cart | view_cart | update_cart | start_checkout | booking/registration/RSVP/enquiry | create/update record>
-- stableKey: <domain.action>            (durable: survives renames; reused when it already exists)
-- Description (ships verbatim): "<the actual description text>"
-- Inputs: <param: type — meaning; closed sets as enums of visible labels; …>
-- Returns: <data> · Page effect: <what the visitor sees> · Quiet read: <parameter, or none>
-- Writes: none | <what changes> — completes, the agent confirms with the visitor | HANDOFF at <the step the visitor completes: card entry, sign-in>
-- Annotations: readOnlyHint <true | absent> · untrustedContentHint <true | false> (answer content written by: <the site | users or third parties>)
-- Lives on: <everywhere | pages …> · <auth state / role / state it needs>
-- Wiring: <rung + concrete path, e.g. "calls addLineItem (src/lib/cart.ts)">; <server-side authorization confirmed, for privileged writes>
-- Verification: <how it will be proven; could-not-verify expected, and why, if so>
+Design for the requested site, flow or tool:
+- Use cases: .webmcp/use-cases/<goal>.md
+- Tool contract: .webmcp/schema.json
+- Tool-selection cases: .webmcp/evals.json
+- Reused prior design: <paths, or none> · Filled gaps: <what changed, or none>
+
+## Runtime mapping
+### <approved tool name> — cases <names from evals.json>
+- stableKey: <existing durable key, or new domain.action key>
+- Runtime: SDK defineTool/registerTools
+- Source module: <exact workspace-relative path>
+- Registration: <exact SDK entry module> · <page/auth/state scope>
+- App logic: <existing client function/route/form handler and exact path>
+- Authorization: <server check for a privileged write, or not privileged>
+- UI/persisted effect: <what the browser case proves>
+- Safe write fixture: <seeded account/data, skipped, or not a write>
+- Tracking: SDK builtWith
+
+## Needs developer wiring
+- <goal or tool>: <missing safe client/server-authorized path>
 
 ## Needs your input
-- <specific question> (default: <default>)
-## Needs developer wiring (not generated)
-- <user-agent journey>: <why there is no safe client path>
-## Changes
-new: <files> · modified: <files> · dependency: @nekuda/webmcp-sdk from npm (or its built file copied into <served path>)
-entry module: <one workspace-relative path per registration scope>
-## After approval
-branch → code → static checks → verify (each tool ends verified / failed / could-not-verify) → PR
+- <business/product decision> (default: <safe stated default>)
 
-Nothing is written until you approve; any edit to the above re-presents the plan.
+## Changes after approval
+- dependency: @nekuda/webmcp-sdk
+- new/modified files: <exact paths>
+- static checks: <repo commands>
+- browser setup: <documented local/dev/seeded environment>
 ```
 
-In a non-interactive run the plan is not presented for approval: it is recorded as written, each
-*needs your input* item takes its stated default, and the last line is dropped
-(`references/non-interactive.md`).
+The plan approval covers the selected tools, their design cases and this runtime mapping. An edit
+revises and re-presents them together. In a non-interactive run, the recorded plan takes each stated
+default and names every assumption.

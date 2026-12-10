@@ -20,19 +20,10 @@ skill's, and is neither attributed to the migration nor fixed by it.
 
 ### Then the runtime diff
 
-Resolve the browser driver exactly as `detection.md` does, and re-walk the same route × auth state
-matrix the inventory recorded — once per pair, settling every tool in that single pass:
-
-```sh
-"$webmcp" browser start
-"$webmcp" browser new_page "<local URL>" --output-format=json
-"$webmcp" browser list_webmcp_tools <pageId> --output-format=json
-"$webmcp" browser execute_webmcp_tool <pageId> <toolName> --input '<JSON object>' --output-format=json
-"$webmcp" browser take_snapshot <pageId> --output-format=json
-"$webmcp" browser list_console_messages <pageId> --output-format=json
-"$webmcp" browser list_network_requests <pageId> --output-format=json
-"$webmcp" browser stop
-```
+Drive the browser as the `verify` skill's *The browser* section says, and re-walk the same route ×
+auth state matrix the inventory recorded — once per pair, settling every tool in that single pass
+with `list_webmcp_tools`, `execute_webmcp_tool`, `take_snapshot`, `list_console_messages` and
+`list_network_requests`. Always `stop` at the end.
 
 Compare against the baseline, field by field:
 

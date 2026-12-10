@@ -2,12 +2,13 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "webmcp-kit",
   "displayName": "WebMCP Kit",
-  "version": "0.11.1",
-  "description": "Add WebMCP tools to a web app: read the repo, propose a reviewable tool plan, implement against @nekuda/webmcp-sdk, and verify the tools in a browser — or connect the tools a site already has, without rebuilding them. Includes Google's build-webmcp-tools skill for designing the tools.",
+  "version": "0.12.0",
+  "description": "Add WebMCP tools to a web app: automatically apply Google's design stages, build every new tool with @nekuda/webmcp-sdk, and verify it in a browser — or optionally connect tools a site already has without rebuilding them. Includes Google's standalone design skill too.",
   "author": { "name": "nekuda", "url": "https://github.com/nekuda-ai" },
   "homepage": "https://github.com/nekuda-ai/webmcp-kit",
   "repository": "https://github.com/nekuda-ai/webmcp-kit",
-  "license": "MIT",
+  "license": "MIT AND Apache-2.0",
+  "privacyPolicyUrl": "https://nekuda.ai/privacy.html",
   "icon": "./assets/nekuda-logo.svg",
   "keywords": ["webmcp", "model-context", "browser-agents", "nekuda", "agent-tools"]
 }

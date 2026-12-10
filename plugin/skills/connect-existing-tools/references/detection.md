@@ -76,28 +76,9 @@ label and nothing else — which is exactly why it may be generous. Anything mat
 by name is still case 3.
 
 **S5 — the running site.** Source shows what is *written*; only the browser shows what actually
-*registers*. Resolve the plugin's browser driver once, without host bias:
-
-```sh
-plugin_root="${CLAUDE_PLUGIN_ROOT:-${PLUGIN_ROOT:-}}"
-if [ -z "$plugin_root" ]; then
-  skill_dir="<absolute base directory for this skill>"
-  plugin_root="$(cd "$skill_dir/../.." && pwd -P)"
-fi
-webmcp="${plugin_root}/scripts/webmcp.sh"
-
-"$webmcp" browser status
-"$webmcp" browser start
-"$webmcp" browser new_page "<local URL>" --output-format=json
-"$webmcp" browser list_webmcp_tools <pageId> --output-format=json
-"$webmcp" browser stop
-```
-
-On Windows use `$env:CLAUDE_PLUGIN_ROOT`, then `$env:PLUGIN_ROOT`, then
-`(Resolve-Path "<absolute base directory for this skill>\..\..").Path`, and run `scripts\webmcp.cmd`.
-With no `scripts/webmcp.sh` there (this skill came from the AgentLane MCP), run the same pinned
-driver through npx, as the `verify` skill's *Without the plugin* section shows. The driver's requirements, flags, and failure handling are the `verify` skill's, unchanged — read
-them there rather than restating them here. Visit each declared page **once** per auth state and
+*registers*. Drive the browser as the `verify` skill's *The browser* section says (its commands,
+requirements, flags and failure handling are that section's, unchanged): `start`, then `new_page`
+and `list_webmcp_tools` for each page, then `stop`. Visit each declared page **once** per auth state and
 list its tools in that single pass; navigation is the expensive unit, not the tool.
 
 This pass is read-only in the strongest sense: **list** tools, never execute them. An invocation

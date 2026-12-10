@@ -24,8 +24,7 @@ with the reason. A tool returning invented data, or calling something that canno
 ## Placement — registration scopes and entry modules
 
 Resolve, while planning, the exact workspace-relative path of each registration scope's entry module
-and of each tool's module. In an Explorer run they become `plan.json.entry_module` and each
-suggestion's `source_module`; in a chat or non-interactive run they are written into the plan.
+and of each tool's module, and write them into the plan.
 Generation, review and Connect reuse exactly these paths.
 
 | stack | everywhere and page-scoped tools | state- and auth-gated tools |

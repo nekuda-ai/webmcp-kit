@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/GoogleChromeLabs/webmcp-tools",
   "path": "webmcp-skills/skills/build-webmcp-tools",
-  "commit": "fe69ca43dc84966995f803431e35d8fa2748081c",
+  "commit": "596af768f84748da165879e2452fb39add447f0d",
   "license": "Apache-2.0",
-  "digest": "sha256:25e6ac0675c0b8ca3c3d4ef80d9af9ca2784cee7a0cc526849678d88118ec33c"
+  "digest": "sha256:068e06eadd48d48bbea2334e82e0cfd07f5e9ad29b6f55040ca0791b3f2e74ec"
 }

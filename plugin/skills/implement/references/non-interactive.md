@@ -2,29 +2,33 @@
 
 The run is non-interactive when the skill is invoked with `--non-interactive`, or when the request
 itself says to proceed without review ("just go ahead", "don't wait for me", "no need to ask").
-Nothing else makes it so: a missing terminal, a quiet developer or a missing Bun is not that
-instruction. Once it is, nobody will answer, so ask nothing: no Explorer, no picker, no question
+Nothing else makes it so: a missing terminal or a quiet developer is not that
+instruction. Once it is, nobody will answer, so ask nothing: no picker, no question
 that ends the turn.
 
 ## Same flow, same bar
 
 Every step of the flow runs and meets its completion criterion: understand the site, choose its
-user-agent journeys, plan, generate, verify, hand over. Only the review changes.
+real user-agent journeys, complete Google Stages 1–5 per goal, plan, generate, verify, hand over.
+Only the review changes.
 
-- **Plan, then proceed.** Write the full plan (`references/plan-template.md`). Each *needs your
-  input* item takes its stated default. The plan, as written, is the approval record.
-- **Writes before review are allowed** for generation: the branch, the tool and entry modules, the
-  SDK dependency. Connect is not, unless the request asks for it (below).
+- **Design and plan, then proceed.** Write `.webmcp/use-cases/<goal>.md`,
+  `.webmcp/schema.json`, `.webmcp/evals.json`, and the runtime map from
+  `references/plan-template.md`. Each *needs your input* item takes its stated default. Together,
+  they are the approval record supplied by the developer's explicit non-interactive request.
+- **Writes before that record** stay inside `.webmcp/`. Once it is complete, the request's
+  preapproval covers the branch, SDK tool modules, and entry modules. Connect is not
+  covered unless the request asks for it (below).
 - **Deviations** from the plan during generation are made and recorded beside the plan, each with
   its reason, rather than re-presented.
-- **Verify fully.** Build, lint, typecheck, boot, and check every tool in a browser
-  (`references/verify.md`). The non-interactive instruction covers invoking writes against a
-  positively confirmed local, development or seeded environment; anything else stays
-  could-not-verify.
+- **Verify fully.** Build, lint, typecheck, boot, and run the approved cases directly in a browser
+  (`references/verify.md`). The non-interactive instruction covers writes only against a positively
+  confirmed local, development, or seeded environment. Unsafe effects are skipped; unavailable
+  safe environments stay could-not-verify.
 
 ## Skipped
 
-The Explorer and every decision prompt; Connect and the publish offer that follows it (they need a
+Every decision prompt; Connect and the publish offer that follows it (they need a
 person to sign in and choose), unless the request asks for them; the star ask.
 
 ## Connect when the request asks for it

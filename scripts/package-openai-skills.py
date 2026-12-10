@@ -47,19 +47,6 @@ def publish_ignored() -> set[str]:
     return {path for path in listed.stdout.decode("utf-8").split("\0") if path}
 
 
-def runtime_references(source: str) -> set[str]:
-    patterns = (
-        r"\$\{plugin_root\}/([A-Za-z0-9._/-]+)",
-        r'Join-Path\s+\$pluginRoot\s+"([^"]+)"',
-        r"%plugin_root%\\([A-Za-z0-9._\\/-]+)",
-    )
-    return {
-        match.group(1).replace("\\", "/")
-        for pattern in patterns
-        for match in re.finditer(pattern, source)
-    }
-
-
 def validate_archive(output: Path, bundle_name: str) -> None:
     with ZipFile(output) as archive:
         if bad_file := archive.testzip():
@@ -75,19 +62,6 @@ def validate_archive(output: Path, bundle_name: str) -> None:
         if not skill_entries:
             raise SystemExit("Package must contain at least one skills/<skill>/SKILL.md")
 
-        references: set[str] = set()
-        for name in names:
-            if name.endswith((".md", ".sh", ".cmd")):
-                references.update(runtime_references(archive.read(name).decode("utf-8")))
-        missing = sorted(
-            reference for reference in references if f"{prefix}{reference}" not in names
-        )
-        if missing:
-            raise SystemExit(
-                "Packaged instructions reference missing runtime files: "
-                + ", ".join(missing)
-            )
-
 
 def main() -> None:
     args = parse_args()
@@ -98,7 +72,6 @@ def main() -> None:
     if "screenshots" in manifest.get("interface", {}):
         raise SystemExit("Skills-only packages cannot include screenshots")
 
-    manifest.pop("hooks", None)
     # The plugin's MCP server (`.mcp.json`) is not part of a skills-only bundle: an app that
     # loads it reaches AgentLane through its own connector, and the skills say what to do
     # when the `agentlane` tools are missing.
@@ -114,7 +87,7 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory() as temporary:
         bundle = Path(temporary) / manifest["name"]
-        for directory in ("skills", "assets", "cli", "scripts"):
+        for directory in ("skills", "assets"):
             shutil.copytree(plugin / directory, bundle / directory, ignore=unpublished)
         manifest_dir = bundle / ".codex-plugin"
         manifest_dir.mkdir()

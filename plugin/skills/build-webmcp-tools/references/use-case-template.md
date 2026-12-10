@@ -95,15 +95,16 @@ For every turn, document all 6 core elements:
 Ensure every tool respects Chrome character budgets:
 
 - **Tool Name**: ≤ 30 chars
-- **Tool Description**: ≤ 500 chars
+- **Tool Description**: ≤ 500 chars ("What + When", omitting `inputSchema` and `outputSchema` property lists)
 - **Parameter Description**: ≤ 150 chars
 - **Tool Output**: ≤ 1,500 chars
+- **Output Schema (`outputSchema`)**: Specify a JSON Schema `object` selectively on consolidated multi-field read/search tools and chaining producer tools (e.g. `search_catalog` exposing `results[].id` and pagination/facets); omit `outputSchema` on narrow selection, navigation, or confirmation hand-off tools (`select_item`, `initiate_booking`).
 
-| Tool Name          | Parameters & JSON Schema                                  | Description & Purpose                                                                        | Annotations          | Expected Site Reaction         |
-| :----------------- | :-------------------------------------------------------- | :------------------------------------------------------------------------------------------- | :------------------- | :----------------------------- |
-| `search_catalog`   | `query: string`<br>`category?: string`<br>`page?: number` | Finds catalog items with facet summaries. Use when the user browses or searches the catalog. | `readOnlyHint: true` | Updates search results grid    |
-| `select_item`      | `item_id: string`<br>`options?: object`                   | Selects a catalog item and its options. Use when the user picks an item from results.        | _(omitted)_          | Focuses item detail pane       |
-| `initiate_booking` | `item_id: string`                                         | Opens checkout for the user to confirm. Use when the user is ready to book an item.          | _(omitted)_          | Navigates route to `/checkout` |
+| Tool Name          | Input & Output JSON Schemas                                                                                                                                                             | Description & Purpose                                                                        | Annotations          | Expected Site Reaction         |
+| :----------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------- | :------------------- | :----------------------------- |
+| `search_catalog`   | **Input**: `query: string`, `category?: string`, `page?: number`<br>**Output (`outputSchema`)**: `{ total_count, page, page_size, results: [{ id, name, summary }], available_facets }` | Finds catalog items with facet summaries. Use when the user browses or searches the catalog. | `readOnlyHint: true` | Updates search results grid    |
+| `select_item`      | **Input**: `item_id: string`, `options?: object`<br>**Output**: _(omitted — narrow selection tool)_                                                                                     | Selects a catalog item and its options. Use when the user picks an item from results.        | _(omitted)_          | Focuses item detail pane       |
+| `initiate_booking` | **Input**: `item_id: string`<br>**Output**: _(omitted — UI hand-off tool)_                                                                                                              | Opens checkout for the user to confirm. Use when the user is ready to book an item.          | _(omitted)_          | Navigates route to `/checkout` |
 
 ---
 
@@ -127,9 +128,9 @@ Ensure every tool respects Chrome character budgets:
 
 ## 5. Security & Trust Boundaries
 
-- **Human-in-the-Loop Hand-off**:
-  - High-risk or irreversible actions (financial transactions, credential updates, account deletion) must be marked with `consequentialHint: true` or omit `toolautosubmit`.
-  - Transition the UI to a confirmation modal or checkout view (`initiate_booking`) rather than executing autonomous checkout.
+- **Confirmation Boundary**:
+  - **UI Hand-off**: Use `initiate_booking` / `initiate_checkout` (returning `status: "requires_user_action"`, omitting `readOnlyHint` and `consequentialHint`) when review, missing inputs, or payment/authentication UI require user interaction in the DOM.
+  - **Direct Execution**: Use `consequentialHint: true` on tools that commit high-risk or irreversible actions directly (`place_order`, `confirm_booking`) when all inputs are known and no DOM payment/auth widget is required; omit `toolautosubmit` on sensitive declarative `<form>` tools.
 - **Untrusted Content Demarcation**:
   - If tool output incorporates user reviews or third-party listings, mark with `untrustedContentHint: true` so consuming agents spotlight the payload.
 - **Server-Side Verification**:
@@ -144,4 +145,4 @@ Ensure every tool respects Chrome character budgets:
 - [ ] **Character Budgets**: Confirm all descriptions and output payloads remain within limits.
 - [ ] **UI Synchronization**: Verify DOM/application state updates match tool invocations.
 - [ ] **Actionable Errors**: Verify errors are thrown with guidance so model can self-correct.
-- [ ] **Security Compliance**: Verify agent pauses and directs user to UI for human-in-the-loop actions.
+- [ ] **Security Compliance**: Verify high-risk actions use either a UI hand-off (`requires_user_action`), a declarative form omitting `toolautosubmit`, or direct execution with `consequentialHint: true`.

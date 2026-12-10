@@ -1,7 +1,7 @@
 ---
 name: connect-existing-tools
 description: Connect a site's existing WebMCP tools to AgentLane without rebuilding them. Use when a codebase already registers document.modelContext tools — natively or through any SDK — and the developer wants them visible in AgentLane, migrated onto @nekuda/webmcp-sdk with durable stable keys and verified to behave exactly as before, or, when the developer declines that rewrite, reported as they are through a tracking-only install.
-argument-hint: "[workspace path or site URL] [--non-interactive | --no-interactive-loop]"
+argument-hint: "[workspace path or site URL] [--non-interactive]"
 ---
 
 # WebMCP Kit — connect-existing-tools
@@ -84,7 +84,7 @@ End with one concrete question such as **“May I update these two tools to use 
 
 ## Entry and review mode
 - Headless intent must be explicit: the `--non-interactive` flag in the invocation, or an equally explicit standing instruction in the request text. Never infer it from the environment.
-- `--no-interactive-loop` → human, chat-only: present the Phase-C plan in the conversation and collect approval per the `implement` skill's `decisions.md`.
+- A human run presents the Phase-C plan in the conversation and collects approval per the `implement` skill's `decisions.md`.
 - `--non-interactive` → skip the approval gate per the Degrade path, and skip Connect entirely.
 - If nobody answers the gate and no explicit non-interactive intent was given, stop. Inference may never skip the gate.
 

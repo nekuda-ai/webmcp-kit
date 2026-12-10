@@ -1,19 +1,18 @@
 {
   "name": "webmcp-kit",
-  "version": "0.11.1",
-  "description": "Add WebMCP tools to a web app: read the repo, propose a reviewable tool plan, implement the tools, and verify them in a browser — or connect the tools a site already has, without rebuilding them. Includes Google's build-webmcp-tools skill for designing the tools.",
+  "version": "0.12.0",
+  "description": "Add WebMCP tools to a web app: automatically apply Google's design stages, build every new tool with @nekuda/webmcp-sdk, and verify it in a browser — or optionally connect tools a site already has without rebuilding them. Includes Google's standalone design skill too.",
   "author": { "name": "nekuda", "url": "https://github.com/nekuda-ai" },
   "homepage": "https://github.com/nekuda-ai/webmcp-kit",
   "repository": "https://github.com/nekuda-ai/webmcp-kit",
-  "license": "MIT",
+  "license": "MIT AND Apache-2.0",
   "keywords": ["webmcp", "model-context", "browser-agents", "nekuda", "agent-tools"],
   "skills": "./skills/",
-  "hooks": "./com.openai/hooks/hooks.json",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "WebMCP Kit",
     "shortDescription": "Make web apps agent-ready",
-    "longDescription": "Add WebMCP tools to a website or web app through a guided workflow that analyzes the codebase, proposes a tool plan for approval, implements the tools with @nekuda/webmcp-sdk, and verifies them in a real browser. When a site already has working tools, it moves their registration onto the SDK instead — same names, same schemas, same handlers — and proves each one still behaves as it did. It includes Google's build-webmcp-tools skill, with Google's guidance on designing WebMCP tools.",
+    "longDescription": "Add WebMCP tools to one requested flow or a whole website through a guided workflow that automatically applies Google's design stages, proposes one plan for approval, implements every new tool with @nekuda/webmcp-sdk, and verifies it in a real browser. Existing native tools stay intact; the optional connect-existing-tools flow can connect them separately. Google's standalone design skill remains available for direct use.",
     "developerName": "nekuda",
     "category": "Developer Tools",
     "capabilities": [
@@ -23,6 +22,7 @@
       "Connect existing WebMCP tools"
     ],
     "websiteURL": "https://github.com/nekuda-ai/webmcp-kit",
+    "privacyPolicyURL": "https://nekuda.ai/privacy.html",
     "composerIcon": "./assets/nekuda-logo.png",
     "logo": "./assets/nekuda-logo.png",
     "defaultPrompt": [

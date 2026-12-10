@@ -1,9 +1,8 @@
 # Verify — how and what
 
-Shared by the `verify` skill and the `implement` flow. Every tool ends in exactly one state:
-**verified** (name the rung reached), **failed** (fix it or drop it; known-broken code never
-ships), or **could-not-verify** (ships flagged, with the reason). Failed blocks the hand-over;
-could-not-verify does not.
+Shared by the `verify` skill and the `implement` flow. Every tool ends **verified** (name the
+rung reached), **failed** (fix or drop the tool), or **could-not-verify** (state why).
+Report case results separately. A skipped case supplies no runtime evidence.
 
 ## Run the repo the way it documents itself
 
@@ -45,6 +44,25 @@ and record the boot half when the dev server first comes up. A baseline that is 
 not your change: report it, leave unrelated code alone, and mark the affected tools
 could-not-verify.
 
+## Approved Stage-5 cases
+
+In `implement`, `.webmcp/evals.json` is the approved case inventory, not an instruction to run
+Google's optional external tool-selection runner. For each named case with runnable steps, use
+the planned page and auth state. Respect ordered steps; independent unordered steps can run in
+either order. Call the registered tool with actual arguments from the approved seeded fixture
+that satisfy its matchers (such as `$pattern`). Use real prior results for later steps, never
+`mockOutput` or its example IDs. If there is no matching fixture, record could-not-verify.
+An empty expected call or a case testing only a clarification or tool choice has no direct
+runtime check. Mark that part skipped.
+
+Check the runtime contract the case exercises: registered name and scope, accepted arguments,
+result shape, actionable failure, page effect, and persisted state. This proves the approved tools
+work; it does not claim that a model selected them from the case's conversational messages.
+
+A case that would pay, delete, send, book, touch production, use a real person's data, or cross
+another unsafe boundary is **skipped** unless a positively confirmed isolated fixture removes that
+effect. Never weaken the case or substitute a harmless action and call it verified.
+
 ## The ladder
 
 1. **Static** — every check the repo defines: typecheck, lint, format check, build, and the unit
@@ -72,52 +90,19 @@ could-not-verify.
    Verification line counts). Confirm the **persisted** change by reading it back (the list, the
    record, a count), never by a 2xx or a navigation alone. For a handoff, confirm the visitor lands
    on the handoff step with their choices kept, and never drive the card or credential step. No
-   confirmed isolated environment → **could-not-verify**.
+   confirmed isolated environment → **skipped** when the effect would be unsafe, otherwise
+   **could-not-verify** when only the environment is missing.
 
 ## The browser
 
-Use the plugin's own browser entry. On Unix, resolve it without host bias:
-
-```sh
-plugin_root="${CLAUDE_PLUGIN_ROOT:-${PLUGIN_ROOT:-}}"
-if [ -z "$plugin_root" ]; then
-  skill_dir="<absolute base directory for this skill>"
-  plugin_root="$(cd "$skill_dir/../.." && pwd -P)"
-fi
-webmcp="${plugin_root}/scripts/webmcp.sh"
-"$webmcp" browser status
-```
-
-The base directory is the host-shown directory containing the active skill's `SKILL.md`; do not
-guess it from the repository checkout. On Windows use `$env:CLAUDE_PLUGIN_ROOT`, then
-`$env:PLUGIN_ROOT`, then `(Resolve-Path "<absolute base directory for this skill>\..\..").Path`, and
-run `scripts\webmcp.cmd`. It needs no MCP configuration, global CLI or Playwright. With no
-`scripts/webmcp.sh` there (this skill came from the AgentLane MCP), run the same pinned driver
-through npx, as the `verify` skill's *Without the plugin* section shows.
-
-- **Launch.** Run `status`, then `start` once. The entry resolves
-  `chrome-devtools-mcp@1.10.1` (pinned) and runs one host-session-scoped, isolated, headless Chrome 150+ with
-  `--category-experimental-webmcp` and `--enable-features=WebMCP`, privacy flags, safe executable
-  discovery, and a cached Chrome for Testing where that project publishes a build. Set
-  `WEBMCP_BROWSER_SESSION_ID` to any unique value for concurrent runs in one workspace. On a host
-  Chrome for Testing does not cover (such as Linux arm64), point `WEBMCP_BROWSER_PATH` at a native
-  Chrome or Chromium 150+.
-- **Attach.** When the machine's setup notes name a dedicated test browser that already runs,
-  is WebMCP-capable and exposes the Chrome DevTools Protocol (a remote, CI or headless machine,
-  often with no Chrome to launch), set `WEBMCP_BROWSER_URL` to its endpoint, for example
-  `http://127.0.0.1:9222`. `start` then attaches to it instead of launching Chrome, and every other
-  command is the same. Point it only at that dedicated test browser, never the developer's own
-  browser or profile: the writes on seeded data run in whatever session it holds.
-- **Drive.** Use JSON output for page and tool commands, batch the ladder by page, read the console
-  and network, and always `stop` in cleanup, including after a failed rung.
-- **Failure.** If startup reports a Node or npm, download, architecture, shared-library or launch
-  error, keep its exact cause and mark browser-dependent tools **could-not-verify**. Use only the
-  entry's own isolated profile, or the attached dedicated test browser: no `sudo`, system package
-  manager or personal Chrome profile. An interrupted run recovers with `status`, then `stop`,
-  before one retry.
+Drive the browser exactly as the `verify` skill's *The browser* section says: the pinned
+`chrome-devtools` command through npx, one session id for the whole ladder, launch or attach, and
+`stop` in cleanup. Use only that isolated session, or the attached dedicated test browser: no
+`sudo`, system package manager or personal Chrome profile. A startup failure keeps its exact cause
+and follows that section's *No browser* rule.
 
 ## Report
 
-A per-tool table: the state, the rung reached, and the evidence. Restate the could-not-verify items
-and the user-agent journeys that need developer wiring. In `implement`, this table goes into the PR
-body.
+A per-case and per-tool table: the state, rung reached, and evidence. Restate skipped and
+could-not-verify cases and the user-agent journeys that need developer wiring. In `implement`, this
+table goes into the requested handoff or PR body.
