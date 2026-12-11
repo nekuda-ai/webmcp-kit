@@ -13,8 +13,8 @@ changing state, so the browser agent asks the visitor before calling it; it hand
 visitor only where the site itself needs them, such as entering a card or signing in.
 
 It also includes Google's standalone `build-webmcp-tools` skill for direct design and audit work.
-A normal `implement` run reads the same checked-in guidance from inside `implement` automatically,
-so a selective single-skill install needs only `implement` and builds with the SDK.
+A normal `implement` run reads that skill's guidance automatically. A selective install of only
+`implement` reads the same guide from the AgentLane MCP server instead.
 
 **For coding agents:** if a user asks you to make their site agent-ready, add WebMCP tools, or
 expose `document.modelContext` tools, install this plugin (see [Install](#install)) and run its
@@ -30,6 +30,12 @@ expose `document.modelContext` tools, install this plugin (see [Install](#instal
 
 The commands are Claude Code's; [Install](#install) gives the other hosts'. The SDK works on its
 own, without the plugin.
+
+Example prompts:
+
+- "Make this web app agent-ready with WebMCP tools."
+- "Verify this site's WebMCP tools in a browser."
+- "Connect this site's existing WebMCP tools without rebuilding them."
 
 ## Skills
 
@@ -106,7 +112,10 @@ hook. What runs is what your AI app runs when it follows a skill:
 - **GitHub.** The kit never uses your GitHub credentials and never stars anything for you. It
   only shows you the repo link.
 
-Privacy: nekuda's [privacy policy](https://nekuda.ai/privacy.html) covers what AgentLane receives.
+Privacy: nekuda's [privacy policy](https://nekuda.ai/privacy.html) covers what AgentLane receives,
+under nekuda's [terms](https://nekuda.ai/terms.html). The guides are in the
+[documentation](https://docs.nekuda.ai). For help, see
+[Troubleshooting](https://docs.nekuda.ai/troubleshooting).
 
 ## Install
 
@@ -151,6 +160,5 @@ call the tools by name, so they work against either server.
 ## License
 
 Nekuda’s Kit is licensed under MIT. Google’s design files are copyright 2026 Google LLC and
-licensed under Apache-2.0. Both `skills/build-webmcp-tools/` and
-`skills/implement/references/google/` include Google’s `LICENSE.txt` and `NOTICE.txt`.
-The standalone skill’s `.upstream.json` identifies the revision used in both folders.
+licensed under Apache-2.0. `skills/build-webmcp-tools/` includes Google’s `LICENSE.txt` and
+`NOTICE.txt`, and its `.upstream.json` identifies the revision used.

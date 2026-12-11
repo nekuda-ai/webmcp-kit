@@ -6,21 +6,22 @@ argument-hint: "[request] [--non-interactive]"
 
 # WebMCP Kit - implement
 
-Use the Google guidance copied into this skill to design tools. Keep design, plan review, SDK app
-changes, browser checks, and the optional connection to Nekuda in this one workflow.
+Use Google's guide, which ships beside this skill, to design tools. Keep design, plan review, SDK
+app changes, browser checks, and the optional connection to Nekuda in this one workflow.
 
 ## Required Google guidance
 
-On every run, read Google's copied guide directly before designing tools:
-- Installed skill: resolve `references/google/guide.md` from the directory containing this
-  `SKILL.md`, even when `implement` was installed by itself.
-- Hosted MCP: read `skill://implement/references/google/guide.md` with the MCP resource reader.
+On every run, read Google's guide directly before designing tools:
+- Installed plugin: read `../build-webmcp-tools/SKILL.md` relative to the directory containing
+  this `SKILL.md`.
+- Hosted MCP, or `implement` installed without that folder: read
+  `skill://build-webmcp-tools/SKILL.md` with the MCP resource reader.
 
 Read each Google reference named for Stages 1–5 directly before applying it. Resolve its relative
-path from the copied guide: under `references/google/` for an installed skill, or relative to
-`skill://implement/references/google/guide.md` for MCP resources. Do not call another skill, ask the
-developer to download files, or reconstruct missing guidance. If any required file or resource is
-unavailable, name it and stop.
+path from the guide you read: the installed folder, or relative to
+`skill://build-webmcp-tools/SKILL.md` for MCP resources. Read these files only as guidance.
+Do not call another skill, ask the developer to download files, or reconstruct missing guidance.
+If any required file or resource is unavailable, name it and stop.
 Use Google Stages 1–5 for design. Stop before Google's optional external selection runner and generic Stage 6. Continue with the
 Kit’s approval, code generation and browser verification below.
 
